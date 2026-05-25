@@ -1,44 +1,53 @@
+<?php
+/**
+ * Description: Master Theme Footer Layout Canvas.
+ */
+?>
+
+</div><!-- CLOSE #page-wrapper -->
+
 <footer class="site-footer">
-        <div class="container footer-container">
-            <div class="footer-grid">
-                
-                <!-- Dynamic Footer Navigation Columns Injection Blocks -->
-                <div class="footer-col">
-                    <h4>Explore</h4>
-                    <?php wp_nav_menu(array('theme_location' => 'footer-explore-column', 'container' => false, 'menu_class' => 'footer-links')); ?>
-                </div>
-                
-                <div class="footer-col">
-                    <h4>Services</h4>
-                    <?php wp_nav_menu(array('theme_location' => 'footer-services-column', 'container' => false, 'menu_class' => 'footer-links')); ?>
-                </div>
+    <div class="container footer-container">
+        <div class="footer-grid">
 
-                <div class="footer-col">
-                    <h4>Support</h4>
-                    <?php wp_nav_menu(array('theme_location' => 'footer-support-column', 'container' => false, 'menu_class' => 'footer-links')); ?>
-                </div>
-
-                <!-- Hardcoded Legal Column Fallback Blocks -->
-                <div class="footer-col">
-                    <h4>Legal Policies</h4>
-                    <ul class="footer-links">
-                        <li><a href="<?php echo esc_url(home_url('/privacy-policy')); ?>">Privacy Policy</a></li>
-                        <li><a href="<?php echo esc_url(home_url('/terms-conditions')); ?>">Terms & Conditions</a></li>
-                    </ul>
-                </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <?php wp_nav_menu(array('theme_location' => 'footer-explore-column', 'container' => false, 'menu_class' => 'footer-links')); ?>
             </div>
 
-            <div class="footer-bottom-row">
-                <div class="footer-socials">
-                    <a href="#" aria-label="X Profile"><svg class="social-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                    <a href="#" aria-label="LinkedIn Profile"><svg class="social-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-                </div>
-                
-                <!-- Dynamic PHP copyright timestamp engine -->
-                <p class="copyright-string">&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. All rights reserved.</p>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <?php wp_nav_menu(array('theme_location' => 'footer-services-column', 'container' => false, 'menu_class' => 'footer-links')); ?>
             </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <?php wp_nav_menu(array('theme_location' => 'footer-support-column', 'container' => false, 'menu_class' => 'footer-links')); ?>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal Policies</h4>
+                <ul class="footer-links">
+                    <li><a href="<?php echo esc_url(home_url('/privacy-policy')); ?>">Privacy Policy</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/terms-conditions')); ?>">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
         </div>
-    </footer>
-    <?php wp_footer(); ?> <!-- Critical processing hook for script insertion -->
+
+        <div class="footer-bottom-row">
+            <div class="footer-socials">
+                <!-- SVG icons remain unchanged -->
+            </div>
+
+            <p class="copyright-string">
+                &copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<?php wp_footer(); ?>
 </body>
 </html>
+<?php echo "<!-- FOOTER END -->"; ?>

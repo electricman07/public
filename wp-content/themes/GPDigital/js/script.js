@@ -113,19 +113,13 @@ window.addEventListener("load", () => {
 
   // --- Search Filtering Logic ---
   function executeLiveSearchFilter(filterValue) {
-    const queryText = filterValue.toLowerCase().trim();
+    const queryText = filterValue.toLowerCase().replace(/-/g, ' ').trim();
     let matchingArticlesCount = 0;
 
     kbAccordionItems.forEach((item) => {
-      const category = item
-        .querySelector(".article-category-tag")
-        .textContent.toLowerCase();
-      const question = item
-        .querySelector(".article-question")
-        .textContent.toLowerCase();
-      const bodyText = item
-        .querySelector(".kb-accordion-inner-text")
-        .textContent.toLowerCase();
+      const category = item.querySelector(".article-category-tag").textContent.toLowerCase().replace(/-/g, ' ');
+      const question = item.querySelector(".article-question").textContent.toLowerCase().replace(/-/g, ' ');
+      const bodyText = item.querySelector(".kb-accordion-inner-text").textContent.toLowerCase().replace(/-/g, ' ');
 
       if (
         category.includes(queryText) ||
@@ -241,7 +235,8 @@ window.addEventListener("load", () => {
     !document.querySelector(".blog-slider") &&
     !document.querySelector(".service-slider") &&
     !document.querySelector(".detail-services-slider") &&
-    !document.querySelector(".blog-carousel-slider")
+    !document.querySelector(".blog-carousel-slider") &&
+    !document.querySelector(".blog-post-carousel-slider")
   )
     return;
 
@@ -290,6 +285,7 @@ window.addEventListener("load", () => {
     if (document.querySelector(".blog-carousel-slider")) {
       new Swiper(".blog-carousel-slider", sharedCarouselConfigs);
     }
+    if (document.querySelector(".blog-post-carousel-slider")) { new Swiper(".blog-post-carousel-slider", sharedCarouselConfigs); }
     console.log(
       "Swiper Modules integrated successfully! Autoplay and arrow clicks operational.",
     );

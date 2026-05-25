@@ -1,7 +1,6 @@
 <?php
 /**
- * Template Name: About Me Page
- * Description: Bypasses fallbacks and reads dynamic Smart Custom Fields repeater data arrays.
+ * Template Name: About
  */
 get_header();
 ?>
@@ -168,4 +167,7 @@ get_header();
     </section>
 </main>
 
-<?php get_footer(); ?>
+<?php 
+
+get_footer(); 
+?>

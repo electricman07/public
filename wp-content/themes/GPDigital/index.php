@@ -1,3 +1,4 @@
+<?php echo "<!-- INDEX.PHP START -->"; ?>
 <?php
 /**
  * Fallback main engine wrapper file
@@ -13,3 +14,4 @@ get_header();
     </div>
 </main>
 <?php get_footer(); ?>
+<?php echo "<!-- INDEX.PHP END -->"; ?>

@@ -1,36 +1,36 @@
+<?php echo "<!-- HEADER START -->"; ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?> data-theme="light">
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" integrity="sha512-W/zrbCncQnky/EzL+/AYwTtosvrM+YG/V6piQLSe2HuKS6cmbw89kjYkp3tWFn1dkWV7L1ruvJyKbLz73Vlgfg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.svg">
-    <?php wp_head(); ?> <!-- Critical plugin connection handle hook -->
+    <?php wp_head(); ?>
 </head>
 
 <body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<div id="page-wrapper"><!-- OPEN MAIN WRAPPER -->
+
     <nav id="navbar">
         <div class="nav-container">
             <a href="<?php echo esc_url(home_url('/')); ?>" class="logo">
                 <?php 
                 if (has_custom_logo()) :
-                    // Grab the raw image ID attached to your dashboard custom logo registry slot
                     $custom_logo_id = get_theme_mod('custom_logo');
-                    // Fetch the optimized layout image asset source array path string
                     $logo_image_attributes = wp_get_attachment_image_src($custom_logo_id, 'full');
                     
                     if ($logo_image_attributes) : ?>
-                        <!-- Outputs the clean, raw image tag exactly like your original static HTML -->
                         <img src="<?php echo esc_url($logo_image_attributes[0]); ?>" class="custom-logo-img" alt="<?php bloginfo('name'); ?>">
                     <?php endif; ?>
                 <?php else : ?>
-                    <!-- Default fallback image link if no image is uploaded to the dashboard -->
                     <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/Avatar50.png" class="custom-logo-img" alt="Logo">
                 <?php endif; ?>
                 
                 <h1 class="logo-name"><?php bloginfo('name'); ?></h1>
             </a>
 
-            <!-- Dynamic Header Menu rendering framework pipeline -->
             <?php 
             wp_nav_menu(array(
                 'theme_location' => 'primary-header-navigation',
@@ -51,7 +51,6 @@
         </div>
     </nav>
 
-    <!-- Global Under-Navbar Search Container (Routes query parameters to your live KB filter view) -->
     <div class="global-search-bar">
         <div class="container global-search-container">
             <form action="<?php echo esc_url(home_url('/knowledge-base')); ?>" method="GET" class="global-search-form">
