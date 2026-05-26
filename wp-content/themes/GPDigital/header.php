@@ -53,10 +53,12 @@
 
     <div class="global-search-bar">
         <div class="container global-search-container">
-            <form action="<?php echo esc_url(home_url('/knowledge-base')); ?>" method="GET" class="global-search-form">
+            <!-- FIXED: Pointing directly to home_url('/') triggers WordPress's built-in global search index -->
+            <form action="<?php echo esc_url(home_url('/')); ?>" method="GET" class="global-search-form">
                 <div class="global-search-input-wrapper">
                     <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" name="query" id="global-site-search" placeholder="Search the studio portfolio (e.g., SEO, portfolio, contact)...">
+                    <!-- FIXED: input 'name' attribute MUST be exactly 's' to trigger the core search engine -->
+                    <input type="text" name="s" id="global-site-search" placeholder="Search across entire site (e.g., Web, SEO, Project)..." value="<?php echo get_search_query(); ?>">
                 </div>
             </form>
         </div>

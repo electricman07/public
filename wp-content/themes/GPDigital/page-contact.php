@@ -11,14 +11,12 @@ get_header();
         <div class="hero-glow-orb"></div>
         <div class="container portfolio-hero-container">
             <h2 class="portfolio-title hero-title"><?php the_title(); ?></h2>
-            <p class="portfolio-lead">
+            <div class="portfolio-lead">
                 <?php 
-                if (have_posts()) : while (have_posts()) : the_post();
-                    // Process block codes and text paragraph taglines dynamically
-                    // the_content();
-                endwhile; endif; 
+                // FIXED: Direct text content extractor handles Gutenberg paragraph blocks safely without running a loop cache lock
+                echo wp_kses_post(apply_filters('the_content', get_post_field('post_content', get_the_ID())));
                 ?>
-            </p>
+            </div>
         </div>
     </section>
 
@@ -36,7 +34,7 @@ get_header();
                         </div>
                         <div class="contact-gateway-text-block">
                             <h4>Direct Email</h4>
-                            <p><a href="mailto:hello@gpdigital.studio">hello@gpdigital.studio</a></p>
+                            <p><a href="mailto:hello@gpdigital.studio">info@gpdigitalwebstudio.ca</a></p>
                         </div>
                     </div>
 
@@ -46,7 +44,7 @@ get_header();
                         </div>
                         <div class="contact-gateway-text-block">
                             <h4>Studio Operations Location</h4>
-                            <p>Thompson-Nicola, BC, Canada</p>
+                            <p>Kamloops, BC, Canada</p>
                         </div>
                     </div>
 
@@ -57,8 +55,28 @@ get_header();
                         <div class="contact-gateway-text-block">
                             <h4>Professional Connectivity</h4>
                             <div class="contact-social-strip-row">
-                                <a href="#" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                                <a href="#" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                                <?php 
+                                // Fetch and clean your absolute raw option string directly out from native core tables records
+                                $contact_json_string = wp_unslash(get_option('gp_studio_dynamic_social_links_data', ''));
+                                $contact_socials_array = !empty($contact_json_string) ? json_decode($contact_json_string, true) : array();
+
+                                if (!empty($contact_socials_array) && is_array($contact_socials_array)) : 
+                                    foreach ($contact_socials_array as $social_profile) :
+                                        
+                                        $profile_name = isset($social_profile['name']) ? trim($social_profile['name']) : 'Profile';
+                                        $profile_icon = isset($social_profile['icon']) ? trim($social_profile['icon']) : 'fa-solid fa-link';
+                                        $profile_link = isset($social_profile['url']) ? trim($social_profile['url']) : '#';
+
+                                        if (empty($profile_link) || $profile_link === '#') continue;
+                                ?>
+                                        <!-- Dynamic Channel Link: Inherits your interactive theme icons flawlessly -->
+                                        <a href="<?php echo esc_url($profile_link); ?>" target="_blank" aria-label="<?php echo esc_attr($profile_name); ?>">
+                                            <i class="<?php echo esc_attr($profile_icon); ?>"></i>
+                                        </a>
+                                <?php 
+                                    endforeach; 
+                                endif; 
+                                ?>
                             </div>
                         </div>
                     </div>
@@ -81,7 +99,7 @@ get_header();
                         </div>
                     </div>
 
-                    <!-- ADDED: Reason to Contact Dynamic Dropdown Menu -->
+                    <!-- Reason to Contact Dropdown Menu -->
                     <div class="form-field-wrapper">
                         <label for="client_contact_reason">Reason to Contact</label>
                         <select id="client_contact_reason" name="client_reason" required>
@@ -114,6 +132,9 @@ get_header();
 </main>
 
 <?php 
+// FORCE TERMINATION: Clears lingering cache indicators completely before loading the footer structure
+wp_reset_postdata();
+wp_reset_query();
 
 get_footer(); 
 ?>
